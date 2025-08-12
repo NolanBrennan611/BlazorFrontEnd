@@ -1,0 +1,36 @@
+@page "/events"
+@using MyBlazorApp.Components
+@using MyBlazorApp.Services
+@inject EventService EventService
+
+<PageTitle>Event List</PageTitle>
+
+<h2>Upcoming Events</h2>
+@foreach (var ev in EventService.Events)
+{
+    <EventCard
+        Name="@ev.Name"
+        Date="@ev.Date"
+        Location="@ev.Location"
+        Description="@ev.Description" />
+    <p><strong>Attendees:</strong> @ev.AttendeeCount</p>
+
+    <input @bind:get="@(attendeeNames.GetValueOrDefault(ev.Id, string.Empty))" 
+       @bind:set="@(value => attendeeNames[ev.Id] = value ?? string.Empty)" 
+       placeholder="Your name" />
+    <button class="btn btn-primary" @onclick="() => RSVP(ev.Id)">RSVP</button>
+}
+
+@code {
+    // Separate name input for each event
+    private Dictionary<Guid, string> attendeeNames = new();
+
+    private void RSVP(Guid eventId)
+    {
+        if (attendeeNames.TryGetValue(eventId, out var name) && !string.IsNullOrWhiteSpace(name))
+        {
+            EventService.AddAttendee(eventId, name);
+            attendeeNames[eventId] = string.Empty; // clear the field for that event only
+        }
+    }
+}

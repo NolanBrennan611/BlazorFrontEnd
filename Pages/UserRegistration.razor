@@ -1,0 +1,44 @@
+@page "/registration"
+@using MyBlazorApp.Models
+@using MyBlazorApp.Services
+@inject UserService UserService
+
+<h3>User Registration</h3>
+<EditForm Model="@user" OnValidSubmit="RegisterUser" class="user-form">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="form-group">
+        <label>Name:</label>
+        <InputText @bind-Value="user.Name" class="form-control" />
+        <ValidationMessage For="@(() => user.Name)" />
+    </div>
+    <div class="form-group">
+        <label>Email:</label>
+        <InputText @bind-Value="user.Email" class="form-control" />
+        <ValidationMessage For="@(() => user.Email)" />
+    </div>
+    <div class="form-group">
+        <label>Password:</label>
+        <InputText @bind-Value="user.Password" type="password" class="form-control" />
+        <ValidationMessage For="@(() => user.Password)" />
+    </div>
+    <button type="submit" class="btn-submit">Register</button>
+</EditForm>
+
+@if (successMessage != null)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+
+@code {
+    private RegistrationModel user = new RegistrationModel();
+    private string? successMessage;
+
+    private void RegisterUser()
+    {
+        UserService.RegisterUser(user);
+        successMessage = "Registration successful!";
+        user = new RegistrationModel(); // Reset form
+    }
+}

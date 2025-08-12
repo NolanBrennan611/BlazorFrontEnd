@@ -1,0 +1,54 @@
+@page "/events/register"
+@using System.ComponentModel.DataAnnotations
+@using MyBlazorApp.Models
+@using MyBlazorApp.Services
+@using Microsoft.AspNetCore.Components.Forms
+@inject EventService EventService
+@inject UserService UserService
+
+<h3>Register Event</h3>
+@if (UserService.IsLoggedIn)
+{
+<EditForm Model="@newEvent" OnValidSubmit="Register" class="event-form">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="form-group">
+        <label>Name:</label>
+        <InputText @bind-Value="newEvent.Name" class="form-control" />
+        <ValidationMessage For="@(() => newEvent.Name)" />
+    </div>
+    <div class="form-group">
+        <label>Date:</label>
+        <InputDate @bind-Value="newEvent.Date" class="form-control" />
+        <ValidationMessage For="@(() => newEvent.Date)" />
+    </div>
+    <div class="form-group">
+        <label>Location:</label>
+        <InputText @bind-Value="newEvent.Location" class="form-control" />
+        <ValidationMessage For="@(() => newEvent.Location)" />
+    </div>
+    <div class="form-group">
+        <label>Description:</label>
+        <InputTextArea @bind-Value="newEvent.Description" class="form-control" />
+        <ValidationMessage For="@(() => newEvent.Description)" />
+    </div>
+    <button type="submit" class="btn-submit">Add Event</button>
+</EditForm>
+}
+        else
+        {
+            <span>Please log in before registering an event.</span>
+            <NavLink href="/login" class="btn" style="margin:1rem; border: 1px solid grey;">
+                Login
+            </NavLink>
+        }
+@code {
+    private EventCardModel newEvent = new EventCardModel();
+
+    private void Register()
+    {
+        EventService.AddEvent(newEvent);
+        newEvent = new EventCardModel();
+    }
+}

@@ -1,0 +1,28 @@
+@page "/"
+@using MyBlazorApp.Services
+@inject UserService UserService
+
+<PageTitle>Home</PageTitle>
+
+<div style="text-align:center; margin-top:2rem;">
+    <h1>
+        @if (UserService.IsLoggedIn)
+        {
+            <span>Welcome to EventPro, @UserService.CurrentUser.Name!</span>
+        }
+        else
+        {
+            <span>Welcome to EventPro!</span>
+        }
+    </h1>
+    <p>
+        Discover, organize, and promote your events with ease.<br />
+        Whether you're hosting a job fair, tech conference, or community meetup, EventPro helps you connect with your audience and grow your business.
+    </p>
+    <NavLink href="/events/register" class="btn" style="margin:1rem; border: 1px solid grey;">
+        Register Your Event
+    </NavLink>
+    <NavLink href="/events" class="btn" style="margin:1rem; border: 1px solid grey;">
+        View Event List
+    </NavLink>
+</div>
